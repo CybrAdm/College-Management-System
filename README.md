@@ -1,122 +1,59 @@
-# 🎓 College Management System
+# College Management System (Console)
 
-A console-based college management system built in C++ that handles students, academic staff, and administration — all from a single unified interface.
+![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white)
+![Platform](https://img.shields.io/badge/Platform-Windows-0078D4?style=flat-square)
+![Interface](https://img.shields.io/badge/Interface-Console-4D4D4D?style=flat-square)
 
----
+A C++ console application that runs the day-to-day work of a college: courses, grades, schedules, and appointments. Students, academic staff, and administrators each get their own dashboard.
 
-## 📋 Overview
+> Looking for the desktop version? See [College Management System (GUI)](https://github.com/CybrAdm/College-Management-System-GUI), rebuilt with Qt.
 
-This system simulates the core operations of a college environment. Users can sign up and sign in as one of three roles, each with its own dashboard and set of features.
+## Features
 
-| Role | Description |
-|------|-------------|
-| 🧑‍🎓 Student | Register for courses, view grades & GPA, schedule appointments, view exam/course schedules |
-| 👨‍🏫 Academic Staff | Assign grades, manage teaching courses, handle appointment requests |
-| 🏛️ Administration | Manage courses, course schedules, and exam schedules |
+| Students | Academic staff | Administration |
+|---|---|---|
+| Register for and drop courses | Choose teaching courses | Add, remove, and view courses |
+| View grades and GPA | Enter final, practical, year work, and quiz grades | Set course schedules, with conflict detection |
+| Request staff appointments | Approve or reject appointments | Set exam schedules |
+| View course and exam timetables | View the top five students in a course | |
+| View the top five students in their year | | |
 
----
+**Accounts:** role-based sign-up and sign-in, hidden password entry, a limit of three login attempts, and password reset by ID and mobile number.
 
-## ✨ Features
+## Getting started
 
-### 🧑‍🎓 Student
-- View & edit personal profile
-- Register / drop courses by academic year
-- Request & view appointments with staff members
-- View course schedules and exam timetables
-- Check grades per course and calculate GPA
-- View top 5 honor students in their year
+**You need:** Windows and a C++ compiler such as MinGW or Visual Studio.
 
-### 👨‍🏫 Academic Staff
-- View & edit personal profile
-- Select / remove teaching courses
-- Assign grades (final, practical, year work, quiz)
-- Approve or reject student appointment requests
-- View top 5 students per course
-
-### 🏛️ Administration
-- View & edit personal profile
-- Add / remove / view courses
-- Set, view, and remove course schedules (with conflict detection)
-- Set, view, and remove exam schedules
-
-### 🔐 Authentication
-- Role-based sign up & sign in
-- Password masking with `_getch()`
-- 3 login attempts before lockout
-- Password reset via mobile number + ID verification
-- Unique mobile number validation across all users
-
----
-
-## 🛠️ Tech Stack
-
-| | |
-|---|---|
-| **Language** | C++ |
-| **Data Structures** | Structs & fixed-size arrays |
-| **Algorithms** | Bubble sort (for top student rankings) |
-
----
-
-## 📐 Data Model
-
-```
-information        → shared by all users (ID, name, mobile, password, address)
-student            → extends information + department, year, courses, GPA
-staff              → extends information + department, position, teaching courses
-administration     → extends information + position
-course             → name, credit hours, grade scheme, enrolled students
-enrollment         → per-student grades (final, practical, year work, quiz)
-appointment        → student ↔ staff scheduling with status (Pending/Approved/Rejected)
-exam               → course + date/time schedule
-courseSchedule     → weekday + time per course
+```bash
+git clone https://github.com/CybrAdm/College-Management-System.git
+cd College-Management-System
+g++ -o cms main.cpp
+./cms
 ```
 
----
-
-## 🚀 Getting Started
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/your-username/college-management-system.git
-   ```
-
-2. **Open in Visual Studio** (or any Windows C++ compiler)
-
-3. **Build & Run**
-   ```bash
-   g++ -o cms main.cpp
-   ./cms
-   ```
-
----
-
-## 👥 Sample Credentials
+Demo accounts:
 
 | Role | ID | Password |
-|------|----|----------|
-| Student | 100011 | 123 |
-| Staff | 200000 | 256 |
-| Admin | 300000 | 256 |
+|---|---|---|
+| Student | `100011` | `123` |
+| Staff | `200000` | `256` |
+| Admin | `300000` | `256` |
 
----
+## Design
 
-## 📁 Project Structure
+The project follows structured programming, with structs, fixed-size arrays, and small single-purpose functions in one source file.
 
-```
-main.cpp          → entire project (single-file architecture)
-```
+| Struct | Holds |
+|---|---|
+| `information` | Fields shared by all users: ID, name, mobile, password, address |
+| `student`, `staff`, `administration` | The shared fields plus role-specific data |
+| `course` | Name, credit hours, grading scheme, enrolled students |
+| `enrollment` | A student's grades in one course |
+| `appointment` | A student-staff meeting and its status |
+| `courseSchedule`, `exam` | Course times and exam dates |
 
----
+Data is kept in memory, so changes are lost when the program closes. The GUI version adds saving and loading.
 
-## 🤝 Contributors
+## Team
 
-| Name |
-|------|
-| Adam Ahmed Abdelbaset |
-| Yousef Allam Abdullah |
-| Marwan Mohammed Abed |
-| Yousef Ehab Makram |
-| Salah Eldin Ibrahim Salah Eldin |
-| Malek Mohammed ElShazly |
-| Philopater Farag Nabih |
+Adam Ahmed Abdelbaset · Yousef Allam Abdullah · Marwan Mohammed Abed · Yousef Ehab Makram · Salah Eldin Ibrahim · Malek Mohammed ElShazly · Philopater Farag Nabih
